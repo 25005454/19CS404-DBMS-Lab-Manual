@@ -1,6 +1,6 @@
 # Experiment 2: DDL Commands
-## Name: RAGALA SAI VIVEK
-## Reg.no: 212223230163
+## Name: E. Vamsi Krishna
+## Reg.no: 212225230065
 ## AIM
 To study and implement DDL commands and different types of constraints.
 
@@ -105,155 +105,157 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
+<img width="942" height="526" alt="image" src="https://github.com/user-attachments/assets/cb06ca68-8fe7-4e58-88a1-c7857a245b0f" />
+```
+ALTER TABLE Student_details
+ADD COLUMN State TEXT;
+```
 
-Write a SQL query to modify the Student_details table by adding a new column Email of type VARCHAR(50) and updating the column MARKS to have a default value of 0.
-```
-ALTER TABLE  Student_details ADD COLUMN Email VARCHAR(50);
-ALTER TABLE  Student_details ADD COLUMN MARKS DEFAULT '0';
-```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/a2ad517d-78c6-4489-9474-ae83f64e32ce)
+<img width="1182" height="222" alt="image" src="https://github.com/user-attachments/assets/20f4ff9b-09b4-4933-ab3c-db1b1a81e8ab" />
+
 
 
 **Question 2**
 
-Create a new table named contacts with the following specifications: contact_id as INTEGER and primary key. first_name as TEXT and not NULL. last_name as TEXT and not NULL. email as TEXT. phone as TEXT and not NULL with a check constraint to ensure the length of phone is at least 10 characters.
+<img width="637" height="275" alt="image" src="https://github.com/user-attachments/assets/d7179c6e-4a28-4125-b3d5-f726856a5777" />
+
 ```
-CREATE TABLE contacts (
-contact_id INT PRIMARY KEY,
-first_name TEXT  NOT NULL,
-last_name TEXT NOT NULL,
-email TEXT,
-phone TEXT  NOT NULL,
-CHECK (LENGTH(phone)>=10)
+CREATE TABLE Orders(
+OrderID INTEGER,
+OrderDate TEXT,
+CustomerID INTEGER
 );
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/4232e1e8-adc2-4bcc-aecc-6cb871978988)
+<img width="1235" height="225" alt="image" src="https://github.com/user-attachments/assets/f0593274-fa23-42cc-9b5b-c25a0d666602" />
+
 
 
 **Question 3**
+<img width="667" height="237" alt="image" src="https://github.com/user-attachments/assets/43eb0a3d-a5fc-475b-8981-49c32a59eed5" />
 
-Insert all books from Out_of_print_books into Books
-
-Table attributes are ISBN, Title, Author, Publisher, YearPublished
 ```
-INSERT INTO Books(ISBN, Title, Author, Publisher, YearPublished)
-SELECT ISBN, Title, Author, Publisher, YearPublished 
-FROM Out_of_print_books;
+INSERT INTO Customers (CustomerID, Name, Address, Email)
+SELECT CustomerID, Name, Address, Email
+FROM Old_customers;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/cbec7eb2-d1e6-4204-9486-203ef3c32e2c)
+<img width="1091" height="177" alt="image" src="https://github.com/user-attachments/assets/042f7e3b-d921-46b8-8400-9051f1f1ccbb" />
+
 
 
 **Question 4**
 
-Create a table named Departments with the following columns:
+<img width="1262" height="271" alt="image" src="https://github.com/user-attachments/assets/e82b3fb3-7972-4417-af2f-2ec7406da11c" />
 
-DepartmentID as INTEGER DepartmentName as TEXT
 ```
-CREATE TABLE Departments(
-DepartmentID INTEGER,
-DepartmentName TEXT);
+CREATE TABLE ProjectAssignments(
+AssignmentID INT PRIMARY KEY,
+EmployeeID INT,
+ProjectID INT,
+AssignmentDate DATE NOT NULL,
+FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
+FOREIGN KEY (ProjectID) REFERENCES Projects(ProjectID)
+);
 ```
 
 **Output:**
-![image](https://github.com/user-attachments/assets/3c02ebb4-0350-4b0b-b74a-3611066239c4)
+<img width="1262" height="217" alt="image" src="https://github.com/user-attachments/assets/0ec62029-ddb9-46af-a62b-f038933c4491" />
+
 
 **Question 5**
 
-Write an SQL query to add two new columns, department_id and manager_id, to the table employee with datatype of INTEGER. The manager_id column should have a default value of NULL.
+<img width="1157" height="272" alt="image" src="https://github.com/user-attachments/assets/9124119b-1ffe-4cdc-8f3d-20ae74a52553" />
+
 ```
-ALTER TABLE employee ADD COLUMN department_id INTEGER;
-ALTER TABLE employee ADD COLUMN manager_id INTEGER DEFAULT NULL;
+CREATE TABLE Invoices (
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    Amount REAL CHECK (Amount > 0),
+    DueDate DATE CHECK (DueDate > InvoiceDate),
+    OrderID INTEGER,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
 ```
 **Output:**
-![image](https://github.com/user-attachments/assets/aa64eeea-195a-4162-91ea-0dd7a32aa315)
+<img width="1332" height="207" alt="image" src="https://github.com/user-attachments/assets/5782a683-6f1c-47fe-9306-ed04a610006b" />
 
 **Question 6**
 
-Insert all customers from Old_customers into Customers
+<img width="730" height="252" alt="image" src="https://github.com/user-attachments/assets/032f6bf8-6fbc-4a91-b557-8290b10c43ec" />
 
-Table attributes are CustomerID, Name, Address, Email
 ```
-INSERT INTO Customers(CustomerID, Name, Address, Email)
-SELECT CustomerID, Name, Address, Email
-FROM Old_customers;6
+alter table Student_details
+add Date_of_birth  Date;
 ```
 **Output:**
+<img width="1277" height="197" alt="image" src="https://github.com/user-attachments/assets/6b61c6ee-85ae-4f0d-8bbd-7609b5b2a9a0" />
 
-![image](https://github.com/user-attachments/assets/5ad04860-aab6-4066-9138-47629ff8a49f)
 
 **Question 7**
 
- ---Write a SQL query to Add a new column named "discount" with the data type DECIMAL(5,2) to the "customer" table.
-
-Sample table: customer
-
-customer_id | cust_name | city | grade | salesman_id -------------+----------------+------------+-------+------------- 3002 | Nick Rimando | New York | 100 | 5001 3007 | Brad Davis | New York | 200 | 5001 3005 | Graham Zusi | California | 200 | 5002
+<img width="736" height="305" alt="image" src="https://github.com/user-attachments/assets/c076790f-42f7-47f0-8c85-2bad9e99b30d" />
 ```
-ALTER TABLE customer  ADD COLUMN discount DECIMAL(5,2);
-```
+CREATE TABLE item (
+item_id TEXT PRIMARY KEY,
+item_desc TEXT NOT NULL,
+rate INTEGER NOT NULL,
+icom_id TEXT CHECK (Length(4)),
+FOREIGN KEY (icom_id)REFERENCES company(com_id)
+     ON UPDATE CASCADE
+     ON DELETE CASCADE
 
-**Output:**
-
-![image](https://github.com/user-attachments/assets/fc9f743c-666b-401b-84c5-983bd21a4926)
-
-**Question 8**
-
-Create a table named Members with the following columns:
-
-MemberID as INTEGER MemberName as TEXT JoinDate as DATE
-```
-create table Members(
-MemberID INTEGER,
-MemberName TEXT,
-JoinDate DATE
 );
 ```
+
+**Output:**
+<img width="1066" height="195" alt="image" src="https://github.com/user-attachments/assets/ff004fa4-2d86-4494-bd37-a4cd5cbf3f31" />
+
+
+**Question 8**
+<img width="1057" height="577" alt="image" src="https://github.com/user-attachments/assets/3c7d5098-19ad-4488-bd6f-811962421973" />
+```
+ALTER TABLE Companies ADD COLUMN designation varchar(50);
+ALTER TABLE Companies ADD COLUMN net_salary number;
+ALTER TABLE Companies ADD COLUMN dob date;
+```
 ## **Output:**
-
-![image](https://github.com/user-attachments/assets/0b0a2862-476c-4930-be64-9efc6e273acb)
-
-
+<img width="1267" height="322" alt="image" src="https://github.com/user-attachments/assets/cdeb2d94-6457-4282-8967-c8a2baea90da" />
 ## **Question 9**
 
-Write a SQL query to add birth_date attribute as timestamp (datatype) in the table customer 
+<img width="1152" height="317" alt="image" src="https://github.com/user-attachments/assets/987c0a7b-0785-4692-96b3-3aa0de2d9eeb" />
 
-Sample table: customer
-
- customer_id |   cust_name    |    city    | grade | salesman_id 
--------------+----------------+------------+-------+-------------
-        3002 | Nick Rimando   | New York   |   100 |        5001
-        3007 | Brad Davis     | New York   |   200 |        5001
-        3005 | Graham Zusi    | California |   200 |        5002
 ```
-  alter table customer
-add column birth_date timestamp;
+INSERT INTO Products
+(ProductID,Name,Category,Price,Stock)
+VALUES(106,'Fitness Tracker','Wearables','',''),
+       (107,'Laptop','Electronic',999.99,50),
+       (108,'Wireless Earbud','Accessorie','',100);
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/9eb90475-b45d-40ff-aa44-3813174201ba)
+<img width="1092" height="182" alt="image" src="https://github.com/user-attachments/assets/97148d9c-8de6-4894-b653-47d0842aba9a" />
 
 **Question 10**
 
-Insert the below data into the Student_details table, allowing the Subject and MARKS columns to take their default values.
+<img width="1046" height="245" alt="image" src="https://github.com/user-attachments/assets/cc9138db-2471-4bdc-90c1-0c556df686b8" />
 
-RollNo      Name          Gender      
-----------  ------------  ----------  
-204         Samuel Black  M          
-
-Note: The Subject and MARKS columns will use their default values.
 ```
-insert into Student_details(RollNo,Name,Gender)
-values(204,"Samuel Black","M");
+CREATE TABLE Attendance(
+AttendanceID INTEGER PRIMARY KEY,
+EmployeeID INTEGER,
+AttendanceDate DATE,
+Status TEXT CHECK(Status='Present'OR Status='Absent'OR Status='Leave'),
+FOREIGN KEY(EmployeeID) REFERENCES Employees(EmployeeID)
+);
 ```
 **Output:**
+<img width="1315" height="190" alt="image" src="https://github.com/user-attachments/assets/be927cf8-d198-4d8a-aec4-2efb9f0adecb" />
 
-![image](https://github.com/user-attachments/assets/9d1f9460-2ad8-4479-99d2-7a8a2d5f5797)
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
