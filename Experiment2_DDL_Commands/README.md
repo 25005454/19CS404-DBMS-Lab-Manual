@@ -195,10 +195,10 @@ add Date_of_birth  Date;
 **Output:**
 <img width="1277" height="197" alt="image" src="https://github.com/user-attachments/assets/6b61c6ee-85ae-4f0d-8bbd-7609b5b2a9a0" />
 
-
 **Question 7**
 
 <img width="736" height="305" alt="image" src="https://github.com/user-attachments/assets/c076790f-42f7-47f0-8c85-2bad9e99b30d" />
+
 ```
 CREATE TABLE item (
 item_id TEXT PRIMARY KEY,
@@ -208,23 +208,25 @@ icom_id TEXT CHECK (Length(4)),
 FOREIGN KEY (icom_id)REFERENCES company(com_id)
      ON UPDATE CASCADE
      ON DELETE CASCADE
-
 );
 ```
-
 **Output:**
+
 <img width="1066" height="195" alt="image" src="https://github.com/user-attachments/assets/ff004fa4-2d86-4494-bd37-a4cd5cbf3f31" />
 
 
 **Question 8**
 <img width="1057" height="577" alt="image" src="https://github.com/user-attachments/assets/3c7d5098-19ad-4488-bd6f-811962421973" />
+
 ```
 ALTER TABLE Companies ADD COLUMN designation varchar(50);
 ALTER TABLE Companies ADD COLUMN net_salary number;
 ALTER TABLE Companies ADD COLUMN dob date;
 ```
 ## **Output:**
+
 <img width="1267" height="322" alt="image" src="https://github.com/user-attachments/assets/cdeb2d94-6457-4282-8967-c8a2baea90da" />
+
 ## **Question 9**
 
 <img width="1152" height="317" alt="image" src="https://github.com/user-attachments/assets/987c0a7b-0785-4692-96b3-3aa0de2d9eeb" />
@@ -254,6 +256,7 @@ FOREIGN KEY(EmployeeID) REFERENCES Employees(EmployeeID)
 );
 ```
 **Output:**
+
 <img width="1315" height="190" alt="image" src="https://github.com/user-attachments/assets/be927cf8-d198-4d8a-aec4-2efb9f0adecb" />
 
 
