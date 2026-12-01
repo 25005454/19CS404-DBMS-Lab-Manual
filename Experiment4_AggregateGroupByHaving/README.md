@@ -1,6 +1,6 @@
 # Experiment 4: Aggregate Functions, Group By and Having Clause
-## Name: RAGALA SAI VIVEK
-## Reg.no: 212223230163
+## Name: E.vamsi krishna
+## Reg.no: 212225230065
 ## AIM
 To study and implement aggregate functions, GROUP BY, and HAVING clause with suitable examples.
 
@@ -39,49 +39,37 @@ HAVING condition;
 
 **Question 1**
 
-How many prescriptions were written by each doctor?
+<img width="747" height="366" alt="image" src="https://github.com/user-attachments/assets/2d6b0efc-4f84-4ff0-a4e7-b5f86d017036" />
 
-Sample tablePrescriptions Table
 ```
-SELECT DoctorID, COUNT(*)AS
-TotalPrescriptions
-FROM Prescriptions
-GROUP BY DoctorID;
+select specialty,gender,count(*) as TotalDoctors
+from Doctors
+group by specialty,gender;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/c5ecb054-0dcb-4489-baa4-2b30c8238a73)
+<img width="656" height="427" alt="image" src="https://github.com/user-attachments/assets/60d8267c-3b98-4d67-8cfe-978518509c59" />
 
 **Question 2**
 
-How many patients are covered by each insurance company?
+<img width="402" height="422" alt="image" src="https://github.com/user-attachments/assets/b915bd46-9bcd-4b09-873a-89f3dbd92762" />
 
-Sample table:Insurance Table
-
-name type
-
-InsuranceID INTEGER PatientID INTEGER InsuranceCompany TEXT PolicyNumber TEXT PolicyHolder TEXT ValidityPeriod TEXT
 
 ```
-SELECT InsuranceCompany,
-COUNT ( DISTINCT PatientID )AS
-TotalPatients
+SELECT InsuranceCompany, COUNT(PatientID) AS TotalPatients
 FROM Insurance
 GROUP BY InsuranceCompany;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/02784127-99c3-429f-ad06-d69b605a5c7b)
+<img width="567" height="452" alt="image" src="https://github.com/user-attachments/assets/04f80c98-cf53-48cc-bb25-8b035711affa" />
 
 **Question 3**
 
-How many patients are there in each city?
+
 
 ```
-SELECT Address, COUNT(*)AS
-TotalPatients
-FROM Patients
-GROUP BY Address;
+
 ```
 **Output:**
 
@@ -90,128 +78,112 @@ GROUP BY Address;
 
 **Question 4**
 
-Write a SQL query to find the minimum purchase amount.
-
-Sample table: orders
-
-ord_no purch_amt ord_date customer_id salesman_id
-
-70001 150.5 2012-10-05 3005 5002
-
-70009 270.65 2012-09-10 3001 5005
-
-70002 65.26 2012-10-05 3002 5001
+<img width="685" height="371" alt="image" src="https://github.com/user-attachments/assets/cd0a95af-d0eb-45e4-b298-f7683f6edc94" />
 
 ```
-SELECT MIN(purch_amt)AS
-MINIMUM
-FROM orders;
+SELECT SUM(inventory) AS total_available_amount
+FROM fruits
+WHERE price > 0.5;
+
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/77336749-974a-44be-ba09-0ec0fd4e04ad)
+<img width="492" height="232" alt="image" src="https://github.com/user-attachments/assets/472bc4c3-495a-4468-a6bd-a6eb2bff4d80" />
 
 
 **Question 5**
 
-Write a SQL query to return the total number of rows in the 'customer' table where the city is not Noida.
+<img width="502" height="307" alt="image" src="https://github.com/user-attachments/assets/46f0dae3-95c7-41b6-97c5-2877f8891d2b" />
+
 ```
-SELECT COUNT(*)AS 
-COUNT
+SELECT name, email, LENGTH(email) AS min_email_length
 FROM customer
-WHERE city!='Noida';
+WHERE LENGTH(email) = (
+      SELECT MIN(LENGTH(email))
+      FROM customer
+)
+LIMIT 1;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/d1974d6a-e83a-47df-aa64-0256aea51d3e)
+<img width="746" height="232" alt="image" src="https://github.com/user-attachments/assets/ea6018d3-f533-48ee-9fe7-99e4c1974f97" />
+
 
 
 **Question 6**
+<img width="672" height="322" alt="image" src="https://github.com/user-attachments/assets/9a8a4a56-a341-46c4-97b8-a9310869d843" />
 
-Write a SQL query to find the maximum purchase amount.
-
-Sample table: orders
-
-ord_no purch_amt ord_date customer_id salesman_id
-
-70001 150.5 2012-10-05 3005 5002
-
-70009 270.65 2012-09-10 3001 5005
-
-70002 65.26 2012-10-05 3002 5001
 
 ```
-SELECT MAX (purch_amt)AS MAXIMUM
-FROM orders;
+SELECT AVG(LENGTH(email)) AS avg_email_length_below_30
+FROM customer
+WHERE city = 'Mumbai';
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/f6e9c531-1bcb-4bb9-bbaa-a6c0b8485a12)
+<img width="476" height="192" alt="image" src="https://github.com/user-attachments/assets/ff6407b7-a3fe-4437-a1e8-bfcc7bb53ac7" />
 
 
 **Question 7**
 
-Write a SQL query to Calculate the average email length (in characters) for people who lives in Mumbai city
+<img width="536" height="316" alt="image" src="https://github.com/user-attachments/assets/4b5149f4-dffd-4eff-a261-57002d53bad3" />
 
-Table: customer
-
-name type
-
-id INTEGER name TEXT
-city TEXT email TEXT phone INTEGER
 
 ```
-SELECT AVG(LENGTH(email))AS
-avg_email_length_below_30
-FROM customer
-WHERE city='Mumbai';
+select SUM(income) as total_income
+from employee
+where age >=40;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/ca601445-a16b-442f-aae8-0900b5334b75)
+<img width="522" height="212" alt="image" src="https://github.com/user-attachments/assets/779a9992-48d5-4d90-aad8-5c95a12fda95" />
 
 
 **Question 8**
 
-Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the average age for each group, and excludes groups where the average age is not less than 24.
+<img width="1312" height="290" alt="image" src="https://github.com/user-attachments/assets/22d4df16-0967-43c0-a6b8-b48da08acfac" />
+
 ```
-SELECT
-  (age/5)*5 AS age_group ,
-   AVG(age)
+SELECT(age / 5) * 5 AS age_group , MIN(age)
 FROM customer1
-GROUP BY age_group 
-HAVING AVG(age)<24;
+GROUP BY age_group
+HAVING MIN(age) < 25;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/3b0e0130-41c2-42cb-b857-2688573e0f7e)
+<img width="430" height="202" alt="image" src="https://github.com/user-attachments/assets/6124c7a7-aa69-4f26-a547-82bf83f12e32" />
 
 
 **Question 9**
 
-Write the SQL query that achieves the selection of category and calculates the sum of the product of price and category ID as Revenue for each category from the "products" table, and includes only those products where the total revenue is greater than 25.
+<img width="1201" height="320" alt="image" src="https://github.com/user-attachments/assets/91d0924f-223b-469f-8cc1-ee00973ad338" />
+
 ```
-SELECT CATEGORY_ID, SUM(price*category_id) AS Revenue
-FROM products
-GROUP BY category_id
-HAVING SUM(price *category_id)>25;
+SELECT age, MIN(income) AS "MIN(income)"
+FROM employee
+GROUP BY age
+HAVING MIN(income) < 400000;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/dcd2a606-3aaf-466c-ba73-ae9acfbc394b)
+<img width="512" height="252" alt="image" src="https://github.com/user-attachments/assets/18140010-70c4-4501-ac11-cdaf106f081b" />
 
 
 **Question 10**
 
-How many medical records are there for each patient?
+<img width="1295" height="277" alt="image" src="https://github.com/user-attachments/assets/bdeacde2-83ab-4de1-9644-7fdff3e73641" />
+
 ```
-select PatientID, count(RecordID) as 'TotalRecords'
-from MedicalRecords
-group by PatientID;
+select (age/5)*5 as age_group,
+AVG(age)
+from customer1
+group by (age/5)*5
+having AVG(age)<24;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/b45b235a-cc86-420d-84ac-4c4a3aefb6d5)
+<img width="522" height="207" alt="image" src="https://github.com/user-attachments/assets/f72c06a9-44d9-48f6-bf1f-6a198938a514" />
+
 
 ## RESULT
 Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
