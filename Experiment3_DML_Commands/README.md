@@ -1,6 +1,6 @@
 # Experiment 3: DML Commands
-## Name: RAGALA SAI VIBEK
-## Reg.no: 212223230163
+## Name: E.Vamsi Krishna
+## Reg.no: 212225230065
 ## AIM
 To study and implement DML (Data Manipulation Language) commands.
 
@@ -48,119 +48,148 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 
-Write a SQL statement to update the product_name as 'Grapefruit' whose product_id is 4 in the products table.
+<img width="1002" height="215" alt="image" src="https://github.com/user-attachments/assets/ba1f1d2a-95d7-47e1-bfcd-396959ac447e" />
+
 ```
-update products
-set product_name='Grapefruit'
-where product_id=4;
+UPDATE products
+SET product_name = 'Grapefruit'
+WHERE product_id = 4;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/f7cb35b7-e15c-4d6d-be26-695316a2752f)
+<img width="1202" height="236" alt="image" src="https://github.com/user-attachments/assets/7e9968e8-b08d-4300-845f-70d547b8970b" />
+
 
 **Question 2**
 
-Write a SQL query to reduce the reorder level by 30% where cost price is more than 50 and quantity in stock is less than 100 in the products table.
+<img width="1217" height="620" alt="image" src="https://github.com/user-attachments/assets/dd4f5ee7-1e6f-4ea6-a4cb-7cd85791991a" />
+
 ```
-update Products
-set reorder_lvl=reorder_lvl*0.7
-where cost_price>50 and quantity<100;
+update EMPLOYEES set email='not available' ,commission_pct ='0.55' where department_id ='110';
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/be6557eb-cca2-408a-ba08-390d6e796285)
+<img width="1252" height="237" alt="image" src="https://github.com/user-attachments/assets/0208195c-7d1d-45ae-81c4-7fb95da3db22" />
+
+
 
 **Question 3**
 
-Write a SQL query to Delete a Specific Surgery which was made on 28th Feb 2024.
+<img width="662" height="310" alt="image" src="https://github.com/user-attachments/assets/5d85339a-9c7b-4cae-af86-421427c2d37f" />
+
 ```
-delete from Surgeries 
-where surgery_date='2024-02-28';
+update Suppliers set address='58 Lakeview, Magnolia' where supplier_id=5;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/10904988-223a-42e7-94ca-3b48b01b9c31)
+<img width="1322" height="302" alt="image" src="https://github.com/user-attachments/assets/fb70fb1e-ae35-4c16-9f34-cb0e3685d3a1" />
+
+
 
 **Question 4**
 
-Write a SQL query to Delete customers from 'customer' table where 'GRADE' is not equal to 3.
+<img width="1127" height="577" alt="image" src="https://github.com/user-attachments/assets/eb7bf157-7634-43ef-9c2f-0ba1e7ddd594" />
+
+
 ```
-delete from customer
-where GRADE!=3;
+UPDATE employees SET salary = CASE department_id 
+                          WHEN 40 THEN salary+(salary*.25) 
+                          WHEN 90 THEN salary+(salary*.15)
+                          WHEN 110 THEN salary+(salary*.10)
+                          ELSE salary
+                        END;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/79285c8a-2978-407d-82ba-b3c2cdb69272)
+<img width="1311" height="332" alt="image" src="https://github.com/user-attachments/assets/fbdc799d-b60f-4d36-a46a-57c0d570203c" />
+
 
 **Question 5**
 
-Write a query to fetch details of employees whose EmpLname ends with an alphabet ‘A’ and contains five alphabets.
+<img width="855" height="405" alt="image" src="https://github.com/user-attachments/assets/ebc1983c-b121-4e17-90be-37f5d7671109" />
+
+
 ```
-select * from EmployeeInfo 
-where EmpLname like '%A' and length(EmpLname)=5;
+UPDATE Employees
+set salary=salary*2
+where department_id=20
+and job_id like '%MAN';
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/821d1823-0fea-438e-9709-d82220eea49a)
+<img width="1257" height="231" alt="image" src="https://github.com/user-attachments/assets/6eeaaf90-f8fa-44e2-bc04-fdbe6161b88b" />
+
 
 **Question 6**
 
-Write a SQL query to classify base in the Calculations table as 'Provided' if it is not NULL, otherwise 'Not Provided'.
+<img width="522" height="96" alt="image" src="https://github.com/user-attachments/assets/7f619184-778c-4d9f-b072-c475bf38701b" />
+
+
 ```
-select id,base,
-case when base is not NULL then 'Provided'
-else 'Not Provided'
-end as base_status
-from Calculations;
+DELETE FROM Doctors
+WHERE doctor_id = 1;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/01350e6d-b955-4d9f-8d27-c40f32b3423e)
+<img width="892" height="156" alt="image" src="https://github.com/user-attachments/assets/c9c59793-23ef-4648-bccf-094506cae8c2" />
+
+
 
 **Question 7**
 
-Write a SQL query to calculate the final price after applying both the discount and the tax. Return product_id, original_price, discount_percentage, tax_rate, and final_price.
+<img width="1092" height="355" alt="image" src="https://github.com/user-attachments/assets/f8682c08-1be5-4276-bf76-7fec7fbb2a52" />
+
+
 ```
-select product_id,original_price,discount_percentage,tax_rate,(original_price*(1-discount_percentage))*(1+tax_rate) as final_price
-from products;
+DELETE FROM customer
+WHERE CUST_NAME LIKE '%Holmes%';
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/1fb06574-24fd-4972-b6e2-79a5a2065676)
+<img width="1330" height="372" alt="image" src="https://github.com/user-attachments/assets/4c1aef99-e6af-4e38-a7eb-0b5e4a32bd20" />
+
 
 **Question 8**
 
-Create a report that shows the capitalized FirstName and capitalized LastName renamed as FirstName and Lastname respectively and EmployeeId from the employees table sorted by EmployeeId in descending order.
+<img width="592" height="325" alt="image" src="https://github.com/user-attachments/assets/08304f63-6ac2-4dbb-8d97-4bd5bb3bc26d" />
+
+
 ```
-select upper(FirstName) AS FirstName,upper(LastName) AS LastName,EmployeeId
-from employees
-order by EmployeeID desc;
+DELETE FROM Doctors
+WHERE doctor_id BETWEEN 2 AND 4;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/fdff8b34-9326-409f-9a0f-184c53772e6c)
+<img width="857" height="535" alt="image" src="https://github.com/user-attachments/assets/8391e318-872b-41d0-a5ef-6b4814ca4d6d" />
+
 
 **Question 9**
 
-Write a SQL statement to retrieve city(column name) of all customers from customers table without any repeats.
+<img width="1072" height="695" alt="image" src="https://github.com/user-attachments/assets/2d868c17-5e67-466c-bc6c-06c875b79854" />
+
+
 ```
-select distinct city from customers;
+DELETE FROM customer
+WHERE agent_code IN ('A003', 'A008');
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/38dc88ff-bf42-4f73-a8ca-5a1b75ae5a23)
+<img width="520" height="772" alt="image" src="https://github.com/user-attachments/assets/68484613-bdab-4df4-9019-981e73159664" />
+
 
 **Question 10**
 
-Write a SQL statement to Double the salary for employees in department 20 who have a job_id ending with 'MAN'
+<img width="1102" height="427" alt="image" src="https://github.com/user-attachments/assets/8c777563-272c-4ddd-9732-7ae4941fc50b" />
+
 ```
-update EMPLOYEES
-SET SALARY= SALARY *2
-WHERE JOB_ID like'%MAN';
+DELETE FROM customer
+WHERE LENGTH(CUST_NAME) = 6;
+
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/30c35d8d-ef7b-4012-8554-9d1fe551bc5b)
+<img width="1325" height="521" alt="image" src="https://github.com/user-attachments/assets/4d9fbc62-69a4-4aa7-9841-c8296d70159b" />
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
