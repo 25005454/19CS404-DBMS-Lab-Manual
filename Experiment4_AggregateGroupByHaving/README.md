@@ -67,9 +67,13 @@ GROUP BY InsuranceCompany;
 **Question 3**
 
 
+<img width="771" height="357" alt="image" src="https://github.com/user-attachments/assets/fbf52ab0-2826-4584-afb4-37397e8c0e37" />
+
 
 ```
-
+select specialty,gender,count(*) as TotalDoctors
+from Doctors
+group by specialty,gender;
 ```
 **Output:**
 
