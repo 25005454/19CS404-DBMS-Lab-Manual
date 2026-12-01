@@ -1,6 +1,6 @@
 # Experiment 5: Subqueries and Views
-## Name: RAGALA SAI VIVEK
-## Reg.no: 212223230163
+## Name: E.Vamsi Krishna
+## Reg.no: 212225230065
 ## AIM
 To study and implement subqueries and views.
 
@@ -39,50 +39,25 @@ DROP VIEW view_name;
 
 **Question 1**
 
-Write a SQL query to List departments with names longer than the average length
+<img width="702" height="447" alt="image" src="https://github.com/user-attachments/assets/67373040-8116-406c-bef8-b02dc100e1fd" />
 
-Departments Table
 ```
-SELECT department_id,department_name
-from Departments
-WHERE LENGTH (department_name)>
-(
-SELECT AVG(LENGTH(department_name))
-FROM Departments
-)
+SELECT * 
+FROM CUSTOMERS 
+WHERE SALARY > 4500;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/61c5fa76-63eb-4a4e-b5f4-b35c61c8f60d)
+<img width="852" height="285" alt="image" src="https://github.com/user-attachments/assets/0b457ade-f701-4c5e-ab17-81f22d9b7676" />
+
 
 
 **Question 2**
 
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $1500.
+<img width="736" height="432" alt="image" src="https://github.com/user-attachments/assets/b750a4b8-dfce-455f-80f3-cb4ad45b8e7e" />
 
-Sample table: CUSTOMERS
-
-ID NAME AGE ADDRESS SALARY
-
-1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
-
-7 Muffy 24 Indore 10000
 ```
-SELECT * 
-FROM CUSTOMERS
-WHERE SALARY > 1500;
-```
-
-**Output:**
-
-![image](https://github.com/user-attachments/assets/5455e038-2759-421b-99c6-54dd029d27e1)
-
-
-**Question 3**
-
-Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 2.5 Lakh
-```
-SELECT id,name,age,city,income
+SELECT *
 FROM Employee
 WHERE age < (
     SELECT AVG(age)
@@ -90,97 +65,55 @@ WHERE age < (
     WHERE income > 250000
 );
 ```
+
 **Output:**
 
-![image](https://github.com/user-attachments/assets/59b67b38-518e-4d14-a96c-8b4da0ccc4b2)
+<img width="982" height="335" alt="image" src="https://github.com/user-attachments/assets/1de83d20-af08-468d-9b52-dde7a35e8090" />
 
 
-**Question 4**
+**Question 3**
 
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose AGE is LESS than $30
-
-Sample table: CUSTOMERS
-
-ID NAME AGE ADDRESS SALARY
-
-1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
-
-7 Muffy 24 Indore 10000
-```
-SELECT * 
-FROM CUSTOMERS
-WHERE AGE < 30;
-```
-**Output:**
-
-![image](https://github.com/user-attachments/assets/596208e4-a577-46e2-85c9-df2cabf3ebea)
-
-**Question 5**
-
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
-
-Sample table: CUSTOMERS
-
-ID NAME AGE ADDRESS SALARY
-
-1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
-
-7 Muffy 24 Indore 10000
-```
-SELECT * 
-FROM CUSTOMERS
-WHERE ADDRESS = 'Delhi';
-```
-**Output:**
-
-![image](https://github.com/user-attachments/assets/dd79dbfe-1345-4e4e-94a4-157427fa70a6)
-
-**Question 6**
-
-From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
-
-salesman table
-
-name type
-
-salesman_id numeric(5) name varchar(30) city varchar(15) commission decimal(5,2)
-
-customer table
-
-name type
-
-customer_id int cust_name text city text grade int salesman_id int
+<img width="767" height="476" alt="image" src="https://github.com/user-attachments/assets/83624625-b4a8-4e63-8c68-a6771f95640e" />
 
 ```
 SELECT s.salesman_id, s.name
 FROM salesman s
 JOIN customer c ON s.salesman_id = c.salesman_id
 GROUP BY s.salesman_id, s.name
-HAVING COUNT(c.customer_id) > 1;
+HAVING COUNT(*) > 1;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/b8aa43ee-fadc-4fbc-b6a7-f3ab07754e5f)
+<img width="492" height="310" alt="image" src="https://github.com/user-attachments/assets/aad810e3-08ae-40ac-a4d8-d227614c464d" />
 
-**Question 7**
 
-Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
 
-salesman table
+**Question 4**
 
-name type
+<img width="832" height="406" alt="image" src="https://github.com/user-attachments/assets/df38070e-e7c5-48ce-81e4-a4ea5b78b8cc" />
 
-salesman_id numeric(5) name varchar(30) city varchar(15) commission decimal(5,2)
-
-customer table
-
-name type
-
-customer_id int cust_name text city text grade int salesman_id int
 ```
 SELECT *
-FROM customer
-WHERE customer_id = (
+FROM Employee
+WHERE age < (
+    SELECT AVG(age)
+    FROM Employee
+    WHERE income > 1000000
+);
+```
+**Output:**
+
+<img width="945" height="277" alt="image" src="https://github.com/user-attachments/assets/ae510dc2-d94f-4a3b-a7f7-b17bc54b40e6" />
+
+
+**Question 5**
+
+<img width="707" height="487" alt="image" src="https://github.com/user-attachments/assets/ed55c954-e38f-4bdc-8e75-51a9c4ce4644" />
+
+```
+SELECT c.customer_id, c.cust_name, c.city, c.grade, c.salesman_id
+FROM customer c
+WHERE c.customer_id = (
     SELECT s.salesman_id - 2001
     FROM salesman s
     WHERE s.name = 'Mc Lyon'
@@ -188,70 +121,87 @@ WHERE customer_id = (
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/aa53bb8e-7d8a-4102-9e6e-574d94cdb1c6)
+<img width="1106" height="217" alt="image" src="https://github.com/user-attachments/assets/bf31e170-e6b1-441d-aa6e-dc2921dc6b74" />
 
-**Question 8**
 
-Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is greater than $4500.
+**Question 6**
 
-Sample table: CUSTOMERS
+<img width="675" height="347" alt="image" src="https://github.com/user-attachments/assets/76b5cc12-d885-4bda-a148-b246466e3b73" />
 
-ID NAME AGE ADDRESS SALARY
+```
+SELECT medication_id, medication_name, dosage
+FROM Medications
+WHERE dosage = (SELECT MAX(dosage) FROM Medications);
+```
+**Output:**
 
-1 Ramesh 32 Ahmedabad 2000 2 Khilan 25 Delhi 1500 3 Kaushik 23 Kota 2000 4 Chaitali 25 Mumbai 6500 5 Hardik 27 Bhopal 8500 6 Komal 22 Hyderabad 4500
+<img width="642" height="286" alt="image" src="https://github.com/user-attachments/assets/53974260-d09c-4c94-811d-97077d957d45" />
 
-7 Muffy 24 Indore 10000
+
+**Question 7**
+
+
+<img width="937" height="511" alt="image" src="https://github.com/user-attachments/assets/986d3a53-7082-4a5b-8b5d-e16d5e8eb37e" />
 
 ```
 SELECT * 
 FROM CUSTOMERS
-WHERE SALARY > 4500;
+WHERE SALARY > 1500;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/1a6d62f1-ad8b-4e1f-a5ca-ba0c46e29b6a)
+<img width="1257" height="572" alt="image" src="https://github.com/user-attachments/assets/b0d7e2f4-9f93-4e84-9178-fd89f67c1597" />
+
+
+**Question 8**
+
+<img width="777" height="452" alt="image" src="https://github.com/user-attachments/assets/19705da3-5344-4aad-b15f-97dc44dbcf64" />
+
+```
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY < 2500;
+```
+**Output:**
+
+<img width="995" height="322" alt="image" src="https://github.com/user-attachments/assets/21225ec4-ccf6-4445-9670-ede2bb3fe38e" />
 
 
 **Question 9**
 
-Write a SQL query to Retrieve the names of customers who have a phone number that is not shared with any other customer.
+<img width="715" height="412" alt="image" src="https://github.com/user-attachments/assets/240076c4-df6d-4e52-b47b-d1632177d217" />
 
-SAMPLE TABLE: customer
-
-name type
-
-id INTEGER name TEXT city TEXT email TEXT phone INTEGER
 ```
-SELECT name
-FROM customer
-WHERE phone NOT IN (
-    SELECT phone
-    FROM customer
-    GROUP BY phone
-    HAVING COUNT(*) > 1
-);
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY = 1500;
 ```
 
 **Output:**
 
-![WhatsApp Image 2025-05-01 at 13 12 02_65167fea](https://github.com/user-attachments/assets/1fa88d08-76d4-4219-8388-42d4480f5ebc)
+
+<img width="925" height="242" alt="image" src="https://github.com/user-attachments/assets/ab5e9a18-e2bb-46bb-aeae-3c138adcde18" />
+
 
 **Question 10**
 
-Write a SQL query that retrieve all the columns from the table "Grades", where the grade is equal to the maximum grade achieved in each subject.
+
+<img width="762" height="370" alt="image" src="https://github.com/user-attachments/assets/6f56cf31-a68d-4238-b4a7-d1baf2068268" />
+
 ```
-SELECT *
-FROM Grades g
-WHERE grade = (
-    SELECT MAX(grade)
-    FROM Grades
-    WHERE subject = g.subject
-    GROUP BY subject
+SELECT name
+FROM customer
+WHERE phone IN (
+    SELECT phone
+    FROM customer
+    GROUP BY phone
+    HAVING COUNT(*) = 1
 );
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/ee3ffb42-51f2-473e-9621-f5a8c3772024)
+
+<img width="482" height="305" alt="image" src="https://github.com/user-attachments/assets/c3cedc0e-7e0c-4d99-a807-f27c5ffecb64" />
 
 ## RESULT
 Thus, the SQL queries to implement subqueries and views have been executed successfully.
