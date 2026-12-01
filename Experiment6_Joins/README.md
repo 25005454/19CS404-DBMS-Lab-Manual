@@ -1,6 +1,6 @@
 # Experiment 6: Joins
-## Name: RAGALA SAI VIVEK
-## Reg.no: 212223230163
+## Name: E.Vamsi Krishna
+## Reg.no: 212225230065
 ## AIM
 To study and implement different types of joins.
 
@@ -54,75 +54,76 @@ ON table1.column = table2.column;
 ```
 
 **Question 1**
-Write the SQL query that achieves the selection of the "cust_name" column from the "customer" table (aliased as "c") and the "name" column from the "salesman" table (aliased as "s"), with a left join on the "salesman_id" column and a condition filtering for customers in the same city as the salesman.
+
+
+<img width="1362" height="462" alt="image" src="https://github.com/user-attachments/assets/08544525-bc0b-4698-a772-db9775d47501" />
+
 ```
 SELECT 
-    c.cust_name AS "cust_name",
-    s.name AS "name"
+    p.first_name AS patient_name,
+    t.*
 FROM 
-    customer c
-LEFT JOIN 
-    salesman s ON c.salesman_id = s.salesman_id
+    patients p
+INNER JOIN 
+    test_results t ON p.patient_id = t.patient_id
 WHERE 
-    c.city = s.city;
+    t.test_name = 'Blood Pressure';
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/42b1a92d-5ecc-4948-8348-304fdf3e9bb2)
+
+<img width="1301" height="265" alt="image" src="https://github.com/user-attachments/assets/d4303813-ce72-47a4-b0c1-fe2d5d352e2b" />
+
 
 
 **Question 2**
-From the following tables write a SQL query to find those orders where the order amount exists between 500 and 2000. Return ord_no, purch_amt, cust_name, city.
 
-Sample table: customer
 
-customer_id | cust_name | city | grade | salesman_id -------------+----------------+------------+-------+------------- 3002 | Nick Rimando | New York | 100 | 5001 3007 | Brad Davis | New York | 200 | 5001 3005 | Graham Zusi | California | 200 | 5002 3008 | Julian Green | London | 300 | 5002 3004 | Fabian Johnson | Paris | 300 | 5006 3009 | Geoff Cameron | Berlin | 100 | 5003 3003 | Jozy Altidor | Moscow | 200 | 5007 3001 | Brad Guzan | London | | 5005 Sample table: orders
+<img width="947" height="926" alt="image" src="https://github.com/user-attachments/assets/24595906-6ca6-44ea-ba7d-f4d72967727a" />
 
-ord_no purch_amt ord_date customer_id salesman_id
-
-70001 150.5 2012-10-05 3005 5002 70009 270.65 2012-09-10 3001 5005 70002 65.26 2012-10-05 3002 5001 70004 110.5 2012-08-17 3009 5003 70007 948.5 2012-09-10 3005 5002 70005 2400.6 2012-07-27 3007 5001 70008 5760 2012-09-10 3002 5001 70010 1983.43 2012-10-10 3004 5006 70003 2480.4 2012-10-10 3009 5003 70012 250.45 2012-06-27 3008 5002 70011 75.29 2012-08-17 3003 5007 70013 3045.6 2012-04-25 3002 5001
 ```
 SELECT 
     o.ord_no,
+    o.ord_date,
     o.purch_amt,
-    c.cust_name,
-    c.city
-FROM 
-    orders o
-JOIN 
-    customer c ON o.customer_id = c.customer_id
-WHERE 
-    o.purch_amt BETWEEN 500 AND 2000;
+    c.cust_name AS "Customer Name",
+    c.grade,
+    s.name AS "Salesman",
+    s.commission
+FROM orders o
+JOIN customer c
+    ON o.customer_id = c.customer_id
+JOIN salesman s
+    ON o.salesman_id = s.salesman_id;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/73e57631-93a8-4872-a3a6-e9b16999d3d5)
+
+<img width="1347" height="825" alt="image" src="https://github.com/user-attachments/assets/034e58a5-6bf6-4ce9-84d8-03d05f28a5e4" />
 
 
 **Question 3**
-write a SQL query to find the salesperson and customer who reside in the same city. Return Salesman, cust_name and city.
 
-Sample table: salesman
 
-salesman_id | name | city | commission -------------+------------+----------+------------ 5001 | James Hoog | New York | 0.15 5002 | Nail Knite | Paris | 0.13 5005 | Pit Alex | London | 0.11 5006 | Mc Lyon | Paris | 0.14 5007 | Paul Adam | Rome | 0.13 5003 | Lauson Hen | San Jose | 0.12 Sample table: customer
+<img width="1327" height="277" alt="image" src="https://github.com/user-attachments/assets/30d32a2d-269c-4cca-8849-0f50aa0d9661" />
 
-customer_id | cust_name | city | grade | salesman_id -------------+----------------+------------+-------+------------- 3002 | Nick Rimando | New York | 100 | 5001 3007 | Brad Davis | New York | 200 | 5001 3005 | Graham Zusi | California | 200 | 5002 3008 | Julian Green | London | 300 | 5002 3004 | Fabian Johnson | Paris | 300 | 5006 3009 | Geoff Cameron | Berlin | 100 | 5003 3003 | Jozy Altidor | Moscow | 200 | 5007 3001 | Brad Guzan | London | | 5005
 ```
-SELECT 
-    s.name AS Salesman, 
-    c.cust_name, 
-    c.city
-FROM 
-    salesman s
-JOIN 
-    customer c ON s.city = c.city;
+SELECT c.cust_name, s.name
+FROM customer c
+LEFT JOIN salesman s ON c.salesman_id = s.salesman_id
+WHERE c.city = s.city;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/a6c58935-67ad-4016-9d2e-737ecbce86dc)
+
+<img width="607" height="367" alt="image" src="https://github.com/user-attachments/assets/7d4e6320-f0f0-4bfd-9b9d-ee0415c73748" />
+
 
 **Question 4**
-Write the SQL query that achieves the selection of all columns from the "nurses" table (aliased as "n"), with an inner join on the "department_id" column and a condition filtering for nurses in the 'Pediatrics' department.
+
+
+<img width="1347" height="471" alt="image" src="https://github.com/user-attachments/assets/95ce82e0-4d7e-43c0-8d4b-ff55e08f9796" />
+
 ```
 SELECT 
     n.*
@@ -135,122 +136,141 @@ WHERE
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/9028fcb6-8522-49a0-98ae-ee9ced5ffc37)
+
+<img width="1241" height="767" alt="image" src="https://github.com/user-attachments/assets/edc75356-67ce-44c5-a00d-84b546e87b8e" />
 
 **Question 5**
-Write the SQL query that achieves the selection of all columns from the "test_results" table (aliased as "t"), with an inner join on the "patient_id" column and a condition filtering for patients with the first name 'Alice'.
+
+
+<img width="1097" height="652" alt="image" src="https://github.com/user-attachments/assets/31c29792-29fa-4ab6-adad-14e3f39efba2" />
+
 ```
-SELECT 
-    t.*
-FROM 
-    test_results t
-INNER JOIN 
-    patients p ON t.patient_id = p.patient_id
-WHERE 
-    p.first_name = 'Alice';
+SELECT c.cust_name, c.city, c.grade, s.name AS Salesman, s.city
+FROM customer c
+JOIN salesman s
+ON c.salesman_id = s.salesman_id
+ORDER BY c.customer_id ASC;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/38594078-6422-4bbd-8b90-3ca343c9d1c0)
+
+<img width="1212" height="617" alt="image" src="https://github.com/user-attachments/assets/2a7c6be4-1837-4537-9022-3fa4ae8eb237" />
+
 
 
 **Question 6**
-From the following tables write a SQL query to locate those salespeople who do not live in the same city where their customers live and have received a commission of more than 12% from the company. Return Customer Name, customer city, Salesman, salesman city, commission.
+
+
+<img width="1287" height="640" alt="image" src="https://github.com/user-attachments/assets/37ee3ce2-5472-4997-868b-fe007e92a481" />
+
 ```
 SELECT 
     c.cust_name AS "Customer Name",
     c.city AS "city",
     s.name AS "Salesman",
-    s.city AS "city",
-    s.commission AS "commission"
+    s.commission
 FROM 
     customer c
 INNER JOIN 
     salesman s ON c.salesman_id = s.salesman_id
 WHERE 
-    c.city <> s.city AND 
     s.commission > 0.12;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/cf9052a5-2fce-4a67-bfb6-2b4db0d039d6)
+
+<img width="1037" height="506" alt="image" src="https://github.com/user-attachments/assets/bb38e4f6-143a-4707-86af-a3aea8e70e4d" />
+
 
 
 **Question 7**
-Write the SQL query that achieves the selection of the date of birth from the "patients" table (aliased as "p") and all columns from the "appointments" table (aliased as "a"), with an inner join on the "patient_id" column and a condition filtering for patients with the first name 'Alice'.
+
+
+<img width="1357" height="335" alt="image" src="https://github.com/user-attachments/assets/893747ad-318b-4a3f-81bb-301fbcf6126c" />
+
 ```
-SELECT 
-    p.date_of_birth,
-    a.*
-FROM 
-    patients p
-INNER JOIN 
-    appointments a ON p.patient_id = a.patient_id
-WHERE 
-    p.first_name = 'Alice';
+SELECT c.cust_name, o.ord_no, o.ord_date, o.purch_amt
+FROM customer AS c
+LEFT JOIN orders AS o
+ON c.customer_id = o.customer_id
+WHERE o.purch_amt > 1000;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/ada01a67-c501-4700-8ed0-93b5aadae71b)
+
+<img width="955" height="427" alt="image" src="https://github.com/user-attachments/assets/cc969244-b4fb-4427-bdae-5fac53db59c4" />
+
 
 
 **Question 8**
-Write the SQL query that achieves the selection of the "cust_name" and "city" columns from the "customer" table (aliased as "c"), and the "ord_no," "ord_date," and "purch_amt" columns from the "orders" table (aliased as "o"), with a left join on the "customer_id" column and a condition filtering for customers in the city 'London'.
+
+
+<img width="927" height="662" alt="image" src="https://github.com/user-attachments/assets/8de0f2a3-517d-4707-b2ce-beb5779b47b0" />
+
 ```
 SELECT 
-    c.cust_name, 
-    c.city, 
-    o.ord_no, 
-    o.ord_date, 
-    o.purch_amt
-FROM 
-    customer c
-LEFT JOIN 
-    orders o ON c.customer_id = o.customer_id
-WHERE 
-    c.city = 'London';
-```
-**Output:**
-
-![image](https://github.com/user-attachments/assets/bfa2c80a-a6a1-436d-83bc-45461d4b44c8)
-
-
-**Question 9**
-From the following tables write a SQL query to find the details of an order. Return ord_no, ord_date, purch_amt, Customer Name, grade, Salesman, commission.
-```
-SELECT 
-    o.ord_no, 
-    o.ord_date, 
-    o.purch_amt, 
     c.cust_name AS "Customer Name", 
-    c.grade, 
+    c.city, 
     s.name AS "Salesman", 
     s.commission
 FROM 
-    orders o
-JOIN 
-    customer c ON o.customer_id = c.customer_id
-JOIN 
-    salesman s ON o.salesman_id = s.salesman_id;
+    customer c
+LEFT JOIN 
+    salesman s ON c.salesman_id = s.salesman_id;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/61ecef8d-1728-45ec-9bd1-e650896d3c80)
+<img width="967" height="587" alt="image" src="https://github.com/user-attachments/assets/19cf1600-4a6b-4bab-8dec-233ca0c65462" />
+
+
+**Question 9**
+
+
+<img width="1370" height="607" alt="image" src="https://github.com/user-attachments/assets/144cab65-af20-4f4d-909e-f60ca49c24bb" />
+
+```
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city AS "city", 
+    s.name AS "Salesman", 
+    s.city AS "city", 
+    s.commission
+FROM 
+    customer c
+JOIN 
+    salesman s ON c.salesman_id = s.salesman_id
+WHERE 
+    c.city <> s.city AND s.commission > 0.12;
+```
+**Output:**
+
+
+<img width="1092" height="417" alt="image" src="https://github.com/user-attachments/assets/e8f6b6df-84ff-4a1b-b0d8-bdd9b9af9d7f" />
 
 
 **Question 10**
-Write the SQL query that achieves the selection of all columns from the "customer" table (aliased as "c"), with a left join on the "customer_id" column and a condition filtering for orders with an order date between '2012-07-01' and '2012-07-30'.
+
+
+<img width="1321" height="482" alt="image" src="https://github.com/user-attachments/assets/d685c9ad-bdd5-4f1a-a42c-aafc5cc27351" />
+
 ```
-select c.customer_id , c.cust_name , c.city , c.grade , c.salesman_id 
-from CUSTOMER C
-LEFT JOIN ORDERS o
-ON o.customer_id = c.customer_id
-where 
-    ord_date BETWEEN '2012-07-01' AND '2012-07-30'
+SELECT 
+  p.first_name AS patient_name,
+  d.first_name AS doctor_name
+FROM 
+  patients p
+INNER JOIN 
+  doctors d 
+ON 
+  p.doctor_id = d.doctor_id
+WHERE 
+  p.discharge_date IS NULL;
 ```
 **Output:**
 
-![image](https://github.com/user-attachments/assets/07a2ffd7-0a07-4e25-bd69-c8b9fe5563f7)
+
+<img width="632" height="337" alt="image" src="https://github.com/user-attachments/assets/da0fd100-81d5-4884-b193-9c4b1e6ac8f9" />
+
 
 ## RESULT
 Thus, the SQL queries to implement different types of joins have been executed successfully.
